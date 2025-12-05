@@ -1,0 +1,33 @@
+@model ClinicaCitasLoginNuevo.Models.Cita
+
+@{
+    ViewData["Title"] = "Detalle de cita";
+}
+
+<h3>Detalle de Cita</h3>
+<hr />
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Código</dt>
+            <dd class="col-sm-9">@Model.Id</dd>
+
+            <dt class="col-sm-3">Fecha</dt>
+            <dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-3">Hora</dt>
+            <dd class="col-sm-9">@Model.Hora</dd>
+
+            <dt class="col-sm-3">Paciente</dt>
+            <dd class="col-sm-9">@Model.Paciente.NombreCompleto (@Model.Paciente.Cedula)</dd>
+
+            <dt class="col-sm-3">Médico</dt>
+            <dd class="col-sm-9">@Model.Medico.NombreCompleto - @Model.Medico.Especialidad</dd>
+
+            <dt class="col-sm-3">Motivo</dt>
+            <dd class="col-sm-9">@Model.Motivo</dd>
+        </dl>
+        <a class="btn btn-secondary" href="@Url.Action("Index","Citas")">Volver al listado</a>
+    </div>
+</div>

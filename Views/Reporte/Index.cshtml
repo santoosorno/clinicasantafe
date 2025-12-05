@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Reportes";
+}
+<h2>Reportes</h2>
+<form id="frmReporte" method="post" action="/Reporte/ExportCsv" class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Fecha inicio</label>
+        <input name="inicio" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Fecha fin</label>
+        <input name="fin" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4 align-self-end">
+        <button class="btn btn-primary">Exportar CSV</button>
+    </div>
+</form>

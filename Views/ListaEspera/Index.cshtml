@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Lista de Espera";
+}
+<h2>Lista de Espera</h2>
+<p>Pacientes en espera:</p>
+<table class="table">
+<thead><tr><th>Pos</th><th>Paciente</th><th>Fecha solicitud</th><th>Acción</th></tr></thead>
+<tbody>
+@foreach(var e in ClinicaCitasLoginNuevo.Models.DataContext.WaitList)
+{
+    <tr>
+        <td>@e.Id</td>
+        <td>@e.Paciente?.NombreCompleto</td>
+        <td>@e.FechaSolicitud.ToString("yyyy-MM-dd")</td>
+        <td>
+            <button class="btn btn-sm btn-primary" onclick="abrir(@e.Id)">Mover a cita</button>
+        </td>
+    </tr>
+}
+</tbody>
+</table>
+
+<!-- Modal simple -->
+<div id="modal" style="display:none; position:fixed; left:20%; top:20%; background:white; padding:20px; border:1px solid #ccc;">
+    <h5>Programar cita</h5>
+    <input type="hidden" id="esperaId" />
+    <div class="mb-2"><label>Fecha</label><input id="fecha" type="date" class="form-control" /></div>
+    <div class="mb-2"><label>Hora</label><input id="hora" type="text" class="form-control" placeholder="09:00 AM" /></div>
+    <div class="mb-2"><label>Médico</label>
+        <select id="medico" class="form-select">
+        @foreach(var m in ClinicaCitasLoginNuevo.Models.DataContext.Medicos)
+        {
+            <option value="@m.Id">@m.NombreCompleto (@m.Especialidad)</option>
+        }
+        </select>
+    </div>
+    <button class="btn btn-primary" onclick="mover()">Guardar</button>
+    <button class="btn btn-secondary" onclick="cerrar()">Cerrar</button>
+</div>
+
+@section Scripts {
+<script>
+function abrir(id){
+    document.getElementById('esperaId').value = id;
+    document.getElementById('modal').style.display = 'block';
+}
+function cerrar(){ document.getElementById('modal').style.display = 'none'; }
+function mover(){
+    var id = parseInt(document.getElementById('esperaId').value);
+    var fecha = document.getElementById('fecha').value;
+    var hora = document.getElementById('hora').value;
+    var medico = parseInt(document.getElementById('medico').value);
+    fetch('/ListaEspera/MoveToCita', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ id: id, fecha: fecha, hora: hora, medicoId: medico })
+    }).then(r=>r.json()).then(j=>{
+        if(j.success) location.reload();
+        else alert('Error');
+    });
+}
+</script>
+}

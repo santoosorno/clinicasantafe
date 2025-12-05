@@ -1,0 +1,13 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card-menu {
+    min-height: 180px;
+}
+
+
+/* Green primary theme */
+.bg-primary { background-color: #3EB489 !important; }
+.btn-primary { background-color: #3EB489 !important; border-color: #36a57a !important; }
+.navbar-dark .navbar-brand { color: #ffffff !important; }

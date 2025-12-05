@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Calendario de Citas";
+}
+<h2>Calendario de Citas</h2>
+<div id='calendar'></div>
+
+@section Scripts {
+<!-- FullCalendar core and locales -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales-all.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'es',
+        firstDay: 1,
+        buttonText: {
+            today: 'Hoy',
+            month: 'Mes',
+            week: 'Semana',
+            day: 'Día',
+            list: 'Agenda'
+        },
+        events: '/Calendario/GetEvents',
+        eventClick: function(info) {
+            var fecha = info.event.start;
+            var fechaStr = fecha ? fecha.toLocaleString('es-ES') : '';
+            alert('Cita: ' + info.event.title + '\nFecha: ' + fechaStr);
+        }
+    });
+    calendar.render();
+});
+</script>
+}

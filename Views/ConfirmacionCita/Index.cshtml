@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Confirmación de Cita";
+}
+<h2>Confirmación de Cita</h2>
+<p>Aquí puedes confirmar citas existentes.</p>
+<table class="table" id="tblConfirmacion">
+    <thead><tr><th>Id</th><th>Paciente</th><th>Fecha</th><th>Confirmada</th><th>Acción</th></tr></thead>
+    <tbody>
+    @foreach(var c in ClinicaCitasLoginNuevo.Models.DataContext.Citas)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Paciente?.NombreCompleto</td>
+            <td>@c.Fecha.ToString("yyyy-MM-dd") @c.Hora</td>
+            <td>@(c.Confirmada ? "Sí" : "No")</td>
+            <td>
+                @if(!c.Confirmada)
+                {
+                    <button class="btn btn-sm btn-success" onclick="confirmar(@c.Id)">Confirmar</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+function confirmar(id){
+    fetch('/ConfirmacionCita/Confirm', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ id: id })
+    }).then(r=>r.json()).then(j=>{
+        if(j.success) location.reload();
+        else alert('Error');
+    });
+}
+</script>
+}

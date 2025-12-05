@@ -1,0 +1,40 @@
+@model IEnumerable<ClinicaCitasLoginNuevo.Models.Cita>
+
+@{
+    ViewData["Title"] = "Listado de citas";
+}
+
+<h3>Listado de Citas</h3>
+<hr />
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Motivo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@item.Hora</td>
+                <td>@item.Paciente.NombreCompleto</td>
+                <td>@item.Medico.NombreCompleto (@item.Medico.Especialidad)</td>
+                <td>@item.Motivo</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details","Citas", new { id = item.Id })">
+                        Detalle
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

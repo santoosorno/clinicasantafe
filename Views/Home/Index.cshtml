@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Menú principal";
+}
+
+<div class="text-center">
+    <h2 class="mb-4">Sistema de Citas Médicas</h2>
+    <p class="lead">Bienvenido al menú principal.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card card-menu shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Citas</h5>
+                <p class="card-text">Ver listado de citas con detalle.</p>
+                <a class="btn btn-primary" href="@Url.Action("Index","Citas")">Ver citas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-menu shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Pacientes</h5>
+                <p class="card-text">Ver listado de pacientes registrados.</p>
+                <a class="btn btn-primary" href="@Url.Action("Index","Pacientes")">Ver pacientes</a>
+            </div>
+        </div>
+    </div>
+</div>
